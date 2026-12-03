@@ -28,11 +28,11 @@
 
 关系（relation）：实体与实体的联系
 
-二 常用的关系型数据库【背过】
+## 二 常用的关系型数据库【背过】
 
 DB2、Oracle、SQL Server、MySQL、Sqlite、PostgreDB、Sybase、达梦、人大金仓
 
-三 MySQL卸载和安装【掌握】
+## 三 MySQL卸载和安装【掌握】
 
 卸载流程：停服务，卸载程序，删目录，删注册表,重启
 
@@ -75,8 +75,9 @@ source  sql文件路径   # 注意末尾不要写分号， 例如source D:/sql/b
 9. 删除数据库： drop database  数据库名;
 
 10. 退出 MySQL ：exit;
+# 二：
 
-一  SQL语言语句分类
+## 一  SQL语言语句分类(背)
 
 1、数据定义语言DDL，常用命令有 create  创建、drop  删除、alter  更改
 
@@ -88,9 +89,9 @@ source  sql文件路径   # 注意末尾不要写分号， 例如source D:/sql/b
 
 5、事务控制语言TCL，常用命令有 start transaction   开始事务、commit  提交、rollback  回滚、savepoint 设置保存点（坐标点）
 
-二 DDL
+## 三：DDL
 
-1、创建表的语法
+### 1、创建表的语法
 
 CREATE TABLE [IF NOT EXISTS] 表名(
 
@@ -108,11 +109,11 @@ CREATE TABLE [IF NOT EXISTS] 表名(
 
 ) 表说明
 
-2、删除表
+### 2、删除表
 
 DROP TABLE 表名
 
-3、修改表的结构
+### 3、修改表的结构
 
 ALTER TABLE 表名 更改关键字 更改列操作;
 
@@ -164,7 +165,7 @@ ALTER TABLE 表名 更改关键字 更改列操作;
 
 3、参照完整性(引用完整性)  一个表中的某一列数据引用另外一张表的主键列或者唯一列数据
 
-- 外键约束：FOREIGN KEY(外键列名) REFERENCES 主表(主键列)
+- 外键约束：foreign KEY(外键列名) references 主表(主键列)
 
 4、用户自定义完整性
 
@@ -202,7 +203,7 @@ not:取反
 
 5、集合操作符 ：union
 
-二  插入语句
+### 二  插入语句
 
 单行插入的语法：insert into 表名  [(列名,... 列名)] values(值,... 值);
 
@@ -228,9 +229,15 @@ not:取反
 
 8. 多个列和值之间 逗号间隔
 
-三 修改语句
+### 三 修改语句
 
-语法：UPDATE 表名 SET 字段名=值 [,字段名=值...] [WHERE 子句]
+语法：
+```
+UPDATE 表名 
+SET 字段名=值 [,字段名=值...] 
+[WHERE 子句]
+```
+
 
 修改注意事项：
 
@@ -254,9 +261,13 @@ not:取反
 
 4. 多个条件使用逻辑运算符间隔
 
-四  delete 删除语句
+### 四  delete 删除语句
 
-语法：DELETE FROM 表名 [WHERE 子句]
+语法：
+```
+DELETE FROM 表名 
+[WHERE 子句]
+```
 
 delete注意事项：
 
@@ -264,7 +275,7 @@ delete注意事项：
 
 2. 删除数据不会影响表的结构信息
 
-五  TRUNCATE截断表
+### 五  TRUNCATE截断表
 
 语法：TRUNCATE TABLE 表名
 
@@ -276,13 +287,13 @@ delete注意事项：
 
 3.不能删除有外键关系的主表数据。
 
-一  导入和导出
+## 四： 导入和导出
 
 导出： mysqldump [-h 主机名或者IP -P 端口号] -u用户名 -p密码 数据库名 [表名] > 文件名.sql
 
 导入：mysql [-h 主机名或者IP -P 端口号] -u用户名 -p密码 数据库名 < 文件名.sql
 
-二 基础查询
+### 二 基础查询
 
 1、获取指定列结果：SELECT 列名,列名.... FROM 表名;   # * 代表所有列
 
@@ -324,7 +335,8 @@ count(列名或者*或者常量值):计数
 
 10、DISTINCT去重：SELECT DISTINCT 列名1[,列名2…列名n] FROM 表名
 
-总结：
+### select总结：
+```
 
 select   [DISTINCT]  查询结果
 
@@ -339,6 +351,9 @@ from 表名
 [order by 列名  [asc | desc ]]
 
 [limit [(页码-1)*页容量,]页容量]
+```
+```
+```
 
 注意：limit 后边只能跟整数常量，不能跟运算式
 
@@ -358,13 +373,13 @@ where子句紧跟在FROM子句之后,在对数据进行分组操作之前起作�
 
 HAVING 子句通常与GROUP BY子句一起使用,在数据已经完成分组之后执行筛选操作,作用于分组后的结果集,通常与聚合函数一起使用
 
-2、count(1)count(*)count(列名)区别
+2、count(1)count(**)count(列名)区别
 
-执行效果：count(1)count(*) 不忽略NULL，count(列名) 忽略NULL
+执行效果：count(1)count(**) 不忽略NULL，count(列名) 忽略NULL
 
 执行效率：count(*)≈count(1)>count(列名)
 
-一  子查询
+## 五： 子查询
 
 1、定义：
 
@@ -372,17 +387,21 @@ HAVING 子句通常与GROUP BY子句一起使用,在数据已经完成分组之�
 
 2、分类
 
-1）非相关子查询：使用比较运算符或者in的子查询
+### 1）非相关子查询：使用比较运算符或者in的子查询
 
 语法：
-
-SELECT 列名 FROM 表名
+```
+SELECT 列名 
+FROM 表名
 
 WHERE 列名 比较运算符或者[not] in  (子查询)
+```
 
-2）相关子查询：使用EXISTS或NOT EXISTS的子查询
+### 2）相关子查询：使用EXISTS或NOT EXISTS的子查询
 
 语法：
+```
+
 
 SELECT 外层字段
 
@@ -391,14 +410,17 @@ FROM 外层表 外层别名
 WHERE 外层字段 运算符   或者  [NOT] EXISTS (
 
 SELECT 内层字段
-
 FROM 内层表 内层别名
-
-WHERE 内层别名.关联列 = 外层别名.关联列  -- 核心：引用外层表，形成关联
+WHERE 内层别名.关联列 = 外层别名.关联列  
+-- 核心：引用外层表，形成关联
 
 );
 
-二 连接查询
+```
+
+
+
+### 二 连接查询
 
 1、定义
 
@@ -413,8 +435,12 @@ WHERE 内层别名.关联列 = 外层别名.关联列  -- 核心：引用外层�
 语法：
 
 -- 语法结构一
-
-SELECT 列名 FROM 表1 [INNER] JOIN 表2 ON 表1.列 = 表2.列
+```
+SELECT 列名 
+FROM 表1 
+[INNER] JOIN 表2 
+ON 表1.列 = 表2.列
+```
 
 -- 语法结构二
 
@@ -425,10 +451,16 @@ SELECT 列名 FROM 表1,表2 WHERE 表1.列 = 表2.列
 定义：外连接查询用于返回两个表中满足连接条件的记录，同时保留不满足条件的记录，并用 NULL 填充缺失的一方。
 
 语法：
+```
+
 
 SELECT 列名
 
-FROM 左表 <LEFT|RIGHT> [OUTER] JOIN 右表 ON 左表.列 = 右表.列
+FROM 左表 
+<LEFT|RIGHT> [OUTER] JOIN 右表 
+ON 左表.列 = 右表.列
+
+```
 
 左外连接左表是主表，右外连接 右表是主表
 
